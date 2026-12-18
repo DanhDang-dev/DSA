@@ -2,8 +2,8 @@
 using namespace std;
 
 const int M = 3; //bậc của cây
-const int MAX_Keys = M - 1;         //số lượng key tối đa
-const int MIN_Keys = (M - 1)/2;     //số lượng key tối thiểu
+const int MAX_KEYS = M - 1;         //số lượng key tối đa
+const int MIN_KEYS = (M - 1)/2;     //số lượng key tối thiểu
 
 struct Node{
     int n;              //số key hiện có
@@ -39,7 +39,7 @@ bool search(Node* node, int x){
         return false;
     }
 
-    search(node->child[i], x);
+    return search(node->child[i], x);
 }
 
 void splitChild (Node* parent, int i){
@@ -51,7 +51,7 @@ void splitChild (Node* parent, int i){
         z->key[z->n++] = y->key[j];
     }
 
-    if(!y->leaf){
+    if(!y->leaf)
         for (int j = mid + 1; j <= y->n; j++) z->child[j - mid - 1] = y->child[j];
 
     int midKey = y->key[mid];
@@ -66,7 +66,7 @@ void splitChild (Node* parent, int i){
     parent->n++;
 }
 
-void insertRec(Node* node, int x) {
+void insertRec(Node* node, int x){
     int i = 0;
     while (i < node->n && x > node->key[i]) i++;
     if (i < node->n && node->key[i] == x) return;  // trùng thì bỏ qua
@@ -93,7 +93,7 @@ Node* insert(Node* root, int x) {
     }
     return root;
 }
-}
+
 
 int main()
 {
