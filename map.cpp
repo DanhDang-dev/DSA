@@ -4,6 +4,13 @@ using namespace std;
 
 int main()
 {
+    /*
+        mp.size();
+        mp.find(2);
+        mp.erase(3);
+        mp.count(2);
+    */
+
     int a[] = {1, 2, 2, 3, 1, 1, 4};
 
     map<int, int> mp;
